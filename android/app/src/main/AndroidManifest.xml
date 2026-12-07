@@ -146,6 +146,18 @@
             </intent-filter>
         </receiver>
 
+        <!-- Only used to get notification access, which Android requires for reading and
+             controlling other apps' music (MusicBridge) -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Keeps the watch connection open -->
         <service
             android:name=".LinkService"

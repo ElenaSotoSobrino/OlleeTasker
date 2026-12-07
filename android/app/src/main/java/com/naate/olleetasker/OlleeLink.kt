@@ -575,7 +575,11 @@ object OlleeLink {
         val bytes = messageBuffer.toByteArray()
         messageBuffer.reset()
         Log.d(TAG, "Message from watch: ${Ble.bytesToHex(bytes)}")
-        address?.let { TaskerEvents.fire(appContext, WatchEvent(EventType.MESSAGE, it, bytes)) }
+        address?.let {
+            TaskerEvents.fire(appContext, WatchEvent(EventType.MESSAGE, it, bytes))
+            // Built-in music mode for the YT Music watchface (works without Tasker).
+            MusicBridge.handle(appContext, it, Ble.decodeWatchText(bytes))
+        }
     }
 
     // ---- Pending GATT operation ----

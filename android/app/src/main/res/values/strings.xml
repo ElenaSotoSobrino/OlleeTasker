@@ -51,6 +51,7 @@
     <string name="warning_no_watch">• No watch chosen</string>
     <string name="warning_permissions">• Bluetooth or notification permission missing</string>
     <string name="warning_battery">• Battery optimization is on, which may block reconnects</string>
+    <string name="warning_music_access">• Music mode: notification access is off (tap here to turn it on for \"Ollee Watch for Tasker\")</string>
     <string name="warning_fix">Tap here to fix in Settings.</string>
     <string name="using_with_tasker">Using with Tasker</string>
 

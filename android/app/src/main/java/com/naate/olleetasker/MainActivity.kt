@@ -34,7 +34,13 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
         status = findViewById(R.id.status)
         warning = findViewById(R.id.warning)
-        warning.setOnClickListener { openSettings() }
+        warning.setOnClickListener {
+            if (!MediaListener.granted(this)) {
+                startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            } else {
+                openSettings()
+            }
+        }
         findViewById<Button>(R.id.tones).setOnClickListener { startActivity(Intent(this, TonesActivity::class.java)) }
 
         findViewById<Button>(R.id.connect).setOnClickListener {
@@ -95,6 +101,7 @@ class MainActivity : AppCompatActivity() {
             if (prefs.address == null) add(getString(R.string.warning_no_watch))
             if (!SetupHelpers.permissionsGranted(this@MainActivity)) add(getString(R.string.warning_permissions))
             if (!SetupHelpers.batteryExempt(this@MainActivity)) add(getString(R.string.warning_battery))
+            if (!MediaListener.granted(this@MainActivity)) add(getString(R.string.warning_music_access))
         }
         warning.visibility = if (problems.isEmpty()) View.GONE else View.VISIBLE
         warning.text = (problems + getString(R.string.warning_fix)).joinToString("\n")
