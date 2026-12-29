@@ -1,5 +1,7 @@
 # Ollee Watch For Tasker & Forge Watchfaces
 
+> **About this fork:** I added a music mode for YouTube Music and a GitHub Actions workflow that builds the APK. The original project is by [cbnathanael](https://github.com/cbnathanael/OlleeTasker).
+
 - [`android/`](android/) — Ollee Watch for Tasker, the Tasker plugin and control app ([README](android/README.md))
 - [`watchfaces/`](watchfaces/) — Watchfaces for Ollee Forge that utilize the plugin ([README](watchfaces/README.md))
 
